@@ -18,13 +18,13 @@ jobs:
         with:
           dotnet-version: '10.0.x'
     
-      - name: Build with project
+      - name: Build project
         run: dotnet restore; dotnet publish -o site;
 
       - name: Create zip package
         run: cd site; zip ../site.zip *;
 
-      - name: Deploy to aws ElasticBeab
+      - name: Deploy to aws ElasticBeanstalk
         uses: einaregilsson/beanstalk-deploy@v20
         with:
           aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
